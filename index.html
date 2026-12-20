@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.5D Pixel Quest — Anniversary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- PIN Screen -->
+      <div id="pin-screen" class="pin-screen">
+        <div class="pin-box pixel-box">
+          <h1 class="pixel-title">Pixel Quest</h1>
+          <p class="pin-subtitle">Masukkan kode rahasiamu</p>
+          <div class="pin-dots" id="pin-dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="numpad">
+            <button class="num-btn" data-num="1">1</button>
+            <button class="num-btn" data-num="2">2</button>
+            <button class="num-btn" data-num="3">3</button>
+            <button class="num-btn" data-num="4">4</button>
+            <button class="num-btn" data-num="5">5</button>
+            <button class="num-btn" data-num="6">6</button>
+            <button class="num-btn" data-num="7">7</button>
+            <button class="num-btn" data-num="8">8</button>
+            <button class="num-btn" data-num="9">9</button>
+            <button class="num-btn num-clear" data-num="clear">←</button>
+            <button class="num-btn" data-num="0">0</button>
+            <button class="num-btn num-enter" data-num="enter">OK</button>
+          </div>
+          <p class="pin-hint" id="pin-hint"></p>
+        </div>
+      </div>
+
+      <!-- Game Canvas -->
+      <canvas id="game-canvas"></canvas>
+
+      <!-- HUD -->
+      <div id="hud" class="hud hidden">
+        <!-- Quest Tracker -->
+        <div class="quest-tracker pixel-box" id="quest-tracker">
+          <div class="quest-label">MISI AKTIF</div>
+          <div class="quest-text" id="quest-text">Memuat...</div>
+        </div>
+
+        <!-- Top-right controls -->
+        <div class="hud-controls">
+          <button class="hud-btn" id="btn-bgm" title="Toggle Musik" aria-label="Toggle musik">♪</button>
+          <button class="hud-btn" id="btn-hint" title="Petunjuk" aria-label="Lihat petunjuk">?</button>
+          <button class="hud-btn" id="btn-reset" title="Reset Posisi" aria-label="Reset posisi">⌂</button>
+        </div>
+
+        <!-- Floating interaction tooltip -->
+        <div class="interact-tooltip hidden" id="interact-tooltip">
+          <span id="tooltip-text">[E] Interaksi</span>
+        </div>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div id="mobile-controls" class="mobile-controls hidden">
+        <div class="dpad" id="dpad">
+          <button class="dpad-btn dpad-up" data-dir="up" aria-label="Atas">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="left" aria-label="Kiri">◀</button>
+          <button class="dpad-btn dpad-center" aria-label="Center">●</button>
+          <button class="dpad-btn dpad-right" data-dir="right" aria-label="Kanan">▶</button>
+          <button class="dpad-btn dpad-down" data-dir="down" aria-label="Bawah">▼</button>
+        </div>
+        <button class="action-btn" id="mobile-interact" aria-label="Interaksi">E</button>
+      </div>
+
+      <!-- Modals container -->
+      <div id="modals"></div>
+
+      <!-- Loading screen -->
+      <div id="loading-screen" class="loading-screen hidden">
+        <div class="loading-inner">
+          <div class="loading-sprite"></div>
+          <p class="loading-text">Memuat dunia...</p>
+          <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Scene transition overlay -->
+      <div id="fade-overlay" class="fade-overlay"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
