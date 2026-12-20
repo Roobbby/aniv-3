@@ -238,9 +238,6 @@ export class RetroOS {
           <button class="pixel-btn" id="music-play" aria-label="Putar Musik">▶ Putar</button>
           <button class="pixel-btn pixel-btn-secondary" id="music-next" aria-label="Lagu Berikutnya">&gt;|</button>
         </div>
-        <p class="music-hint">
-          Trek retro terintegrasi. Anda juga bisa memasukkan file audio di config/content.js
-        </p>
       </div>`;
   }
 
